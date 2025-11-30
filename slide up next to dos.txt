@@ -1,25 +1,14 @@
 How to adapt this for your ByteCast episodes
 
 Plug in your audio:
-
 Replace bytecast-ep01.mp3 with the real path/URL for the ByteCast file.
-
 Adjust slide timings:
-
 For each .slide, set data-start and data-end in seconds so they line up with the audio.
-
 The logic will auto-switch slides as the ByteCast plays.
-
 Change slide content per EP:
-
 Duplicate the slide block pattern and align them with EP01–EP07 structures from your “AeroVista: Where Vision Takes Flight” ByteCast outline.
-
 Add richer animation later:
-
 Right now it’s using simple fades and transforms. You can drop in canvas/WebGL, SVG animations, or Lottie in the .slide-visual area when you’re ready.
-
 Summit-style learning layer:
-
 After this, we can bolt on a simple quiz/checkpoint under the notes panel to make it a true Summit Learning training flow (multi-modal: audio + visual + assessment).
-
 If you want, next step I can tune this specifically for EP01 with your exact talking points + a tiny end-of-episode check-in quiz.
