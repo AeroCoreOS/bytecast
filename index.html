@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ByteCast — AeroVista Shareholder & Partner Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #020617;
+      --bg-elevated: #020617;
+      --bg-panel: #030712;
+      --bg-chip: #020617;
+      --border-subtle: rgba(148, 163, 184, 0.2);
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --accent-2: #a855f7;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --danger: #fb7185;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #020617 0, #020617 40%, #000 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    .welcome-shell {
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    header {
+      border-radius: 18px;
+      padding: 24px 28px;
+      background: linear-gradient(
+        135deg,
+        rgba(56, 189, 248, 0.18),
+        rgba(168, 85, 247, 0.16)
+      );
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+    }
+
+    header h1 span.logo-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: radial-gradient(circle, var(--accent-strong), var(--accent-2));
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.95);
+    }
+
+    header .subtitle {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.5;
+      max-width: 800px;
+    }
+
+    header .audience-tag {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.95);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      margin-top: 4px;
+    }
+
+    .intro-section {
+      border-radius: 18px;
+      padding: 20px 24px;
+      background: linear-gradient(
+        150deg,
+        rgba(15, 23, 42, 0.95),
+        rgba(15, 23, 42, 0.98)
+      );
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .intro-section h2 {
+      font-size: 1.1rem;
+      margin: 0 0 8px;
+      color: rgba(226, 232, 240, 0.98);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .intro-section p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .intro-section ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .intro-section li {
+      margin-bottom: 4px;
+    }
+
+    .intro-section li::marker {
+      color: var(--accent);
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .content-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .episode-card {
+      border-radius: 16px;
+      padding: 20px;
+      background: radial-gradient(
+          circle at top left,
+          rgba(56, 189, 248, 0.12),
+          transparent 60%
+        ),
+        radial-gradient(
+          circle at bottom right,
+          rgba(168, 85, 247, 0.1),
+          transparent 60%
+        ),
+        var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition:
+        transform 180ms ease-out,
+        border-color 180ms ease-out,
+        box-shadow 180ms ease-out;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .episode-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(148, 163, 184, 0.5);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .episode-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .episode-card-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .episode-number {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(148, 163, 184, 0.9);
+      font-weight: 500;
+    }
+
+    .episode-card-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #e5e7eb;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .episode-card-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    .episode-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+      font-size: 0.75rem;
+      white-space: nowrap;
+      height: fit-content;
+    }
+
+    .episode-card.recommended {
+      background: linear-gradient(
+        135deg,
+        rgba(56, 189, 248, 0.16),
+        rgba(168, 85, 247, 0.14)
+      );
+      border: 2px solid var(--accent);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .episode-card.recommended::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(
+        90deg,
+        var(--accent),
+        var(--accent-2),
+        var(--accent)
+      );
+      background-size: 200% 100%;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    .recommended-badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: radial-gradient(
+        circle at top left,
+        rgba(56, 189, 248, 0.3),
+        rgba(15, 23, 42, 0.95)
+      );
+      font-size: 0.8rem;
+      font-weight: 500;
+      white-space: nowrap;
+      height: fit-content;
+      color: var(--accent);
+    }
+
+    .episode-card-body {
+      font-size: 0.9rem;
+      color: #cbd5f5;
+      line-height: 1.6;
+      margin-top: 4px;
+    }
+
+    .episode-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(30, 41, 59, 0.9);
+    }
+
+    .episode-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .episode-tag {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(51, 65, 85, 0.9);
+      font-size: 0.7rem;
+      color: rgba(148, 163, 184, 0.95);
+    }
+
+    .episode-duration {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .season-card {
+      border-radius: 16px;
+      padding: 20px;
+      background: linear-gradient(
+        135deg,
+        rgba(56, 189, 248, 0.16),
+        rgba(168, 85, 247, 0.14)
+      );
+      border: 2px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition:
+        transform 180ms ease-out,
+        box-shadow 180ms ease-out;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .season-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(
+        90deg,
+        var(--accent),
+        var(--accent-2),
+        var(--accent)
+      );
+      background-size: 200% 100%;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    .season-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(56, 189, 248, 0.25);
+    }
+
+    .season-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .season-card-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .season-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(148, 163, 184, 0.9);
+      font-weight: 500;
+    }
+
+    .season-card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #e5e7eb;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .season-card-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    .season-badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: radial-gradient(
+        circle at top left,
+        rgba(56, 189, 248, 0.3),
+        rgba(15, 23, 42, 0.95)
+      );
+      font-size: 0.8rem;
+      font-weight: 500;
+      white-space: nowrap;
+      height: fit-content;
+    }
+
+    .season-card-body {
+      font-size: 0.95rem;
+      color: #cbd5f5;
+      line-height: 1.6;
+      margin-top: 4px;
+    }
+
+    .season-card-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .season-card-footer strong {
+      color: var(--accent);
+    }
+
+    footer {
+      margin-top: 8px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+      opacity: 0.8;
+      padding: 16px;
+    }
+
+    .arrow-icon {
+      display: inline-block;
+      margin-left: 4px;
+      transition: transform 180ms ease-out;
+    }
+
+    .episode-card:hover .arrow-icon,
+    .season-card:hover .arrow-icon {
+      transform: translateX(4px);
+    }
+  </style>
+</head>
+<body>
+  <div class="welcome-shell">
+    <header>
+      <div class="title-block">
+        <h1>
+          <span class="logo-dot"></span>
+          ByteCast — AeroVista Shareholder & Partner Portal
+        </h1>
+        <div class="subtitle">
+          Welcome to the ByteCast learning environment. This portal provides comprehensive insights into AeroVista LLC's unified ecosystem, service portfolio, and operational framework. Designed for current and potential shareholders, invested clients, and strategic collaborators.
+        </div>
+        <div class="audience-tag">
+          <span>👥</span>
+          <span>For Shareholders · Clients · Contributors · Collaborators</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="intro-section">
+      <h2>About ByteCast</h2>
+      <p>
+        ByteCast is an interactive audio + slide learning experience that walks you through the AeroVista universe. Each episode combines synchronized audio narration with visual slides that track along in real-time, making complex concepts accessible and engaging.
+      </p>
+      <p style="margin-top: 8px;">
+        <strong>What you'll learn:</strong>
+      </p>
+      <ul>
+        <li>How AeroVista's seven divisions work as a unified platform</li>
+        <li>The multi-division service portfolio and client engagement model</li>
+        <li>The documented ecosystem that makes operations repeatable and investable</li>
+        <li>Why alignment, reusability, and local-first infrastructure create compounding value</li>
+      </ul>
+    </section>
+
+    <div class="content-grid">
+      <!-- EP01 Card - First Watch Recommendation -->
+      <a href="bytecast-ep01.html" class="episode-card recommended">
+        <div class="episode-card-header">
+          <div class="episode-card-title-group">
+            <div class="episode-number">EP01</div>
+            <h3 class="episode-card-title">The AeroVista Universe</h3>
+            <div class="episode-card-subtitle">
+              "This isn't a single-agency story. It's a platform."
+            </div>
+          </div>
+          <div class="recommended-badge">Start Here</div>
+        </div>
+        <div class="episode-card-body">
+          Introduction to AeroVista LLC as a unified ecosystem. Learn about the seven divisions, core philosophy, and why this structure creates long-term value for shareholders and clients.
+        </div>
+        <div class="episode-card-footer">
+          <div class="episode-tags">
+            <span class="episode-tag">Platform story</span>
+            <span class="episode-tag">Seven divisions</span>
+            <span class="episode-tag">Core philosophy</span>
+          </div>
+          <div class="episode-duration">~6–8 min</div>
+        </div>
+        <span class="arrow-icon" style="position: absolute; bottom: 20px; right: 20px; font-size: 1.2rem;">→</span>
+      </a>
+
+      <!-- Season 1 Overview Card -->
+      <a href="bytecast-season1.html" class="season-card">
+        <div class="season-card-header">
+          <div class="season-card-title-group">
+            <div class="season-label">Season 1</div>
+            <h3 class="season-card-title">Complete Season View</h3>
+            <div class="season-card-subtitle">
+              Interactive episode selector with embedded player. Navigate all three foundational episodes from one interface.
+            </div>
+          </div>
+        </div>
+        <div class="season-card-body">
+          Start here for the full Season 1 experience. This view lets you switch between episodes seamlessly while maintaining context. Perfect for deep-dive sessions or when you want to reference multiple episodes side-by-side.
+        </div>
+        <div class="season-card-footer">
+          <strong>3 Episodes</strong> · <span>EP01–EP03</span>
+          <span class="arrow-icon">→</span>
+        </div>
+      </a>
+
+      <!-- EP02 Card -->
+      <a href="bytecast-ep02.html" class="episode-card">
+        <div class="episode-card-header">
+          <div class="episode-card-title-group">
+            <div class="episode-number">EP02</div>
+            <h3 class="episode-card-title">Service Portfolio</h3>
+            <div class="episode-card-subtitle">
+              "You're not just buying services — you're investing in a platform."
+            </div>
+          </div>
+          <div class="episode-pill">Client View</div>
+        </div>
+        <div class="episode-card-body">
+          Walk through the multi-division service portfolio and how clients actually plug into the AeroVista ecosystem. Understand the unified ecosystem overview and division-specific service packages.
+        </div>
+        <div class="episode-card-footer">
+          <div class="episode-tags">
+            <span class="episode-tag">Multi-division menu</span>
+            <span class="episode-tag">Use-cases</span>
+            <span class="episode-tag">Client engagement</span>
+          </div>
+          <div class="episode-duration">~7–10 min</div>
+        </div>
+        <span class="arrow-icon" style="position: absolute; bottom: 20px; right: 20px; font-size: 1.2rem;">→</span>
+      </a>
+
+      <!-- EP03 Card -->
+      <a href="bytecast-ep03.html" class="episode-card">
+        <div class="episode-card-header">
+          <div class="episode-card-title-group">
+            <div class="episode-number">EP03</div>
+            <h3 class="episode-card-title">Documented Ecosystem</h3>
+            <div class="episode-card-subtitle">
+              "How a stack of 'boring' documents becomes a strategic weapon."
+            </div>
+          </div>
+          <div class="episode-pill">Ops Backbone</div>
+        </div>
+        <div class="episode-card-body">
+          Explore the business document framework that turns AeroVista into a repeatable, investable platform. Learn about legal backbone, division SOPs, playbooks, and how documentation shows up in practice.
+        </div>
+        <div class="episode-card-footer">
+          <div class="episode-tags">
+            <span class="episode-tag">Legal & SOPs</span>
+            <span class="episode-tag">Framework</span>
+            <span class="episode-tag">Operations</span>
+          </div>
+          <div class="episode-duration">~6–9 min</div>
+        </div>
+        <span class="arrow-icon" style="position: absolute; bottom: 20px; right: 20px; font-size: 1.2rem;">→</span>
+      </a>
+    </div>
+
+    <footer>
+      <p>
+        ByteCast is designed as a compact "onboarding arc" for investors, partners, and new senior leaders. Each episode includes synchronized audio playback with interactive slides that track along in real-time.
+      </p>
+      <p style="margin-top: 8px; opacity: 0.7;">
+        Keyboard shortcuts: <strong>Space</strong> play/pause · <strong>←</strong>/<strong>→</strong> navigate slides
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
+
