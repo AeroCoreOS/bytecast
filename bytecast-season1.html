@@ -344,10 +344,14 @@
 
     .player-frame-wrap {
       border-radius: 14px;
-      overflow: hidden;
+      overflow: auto;
       border: 1px solid rgba(30, 41, 59, 0.9);
       background: #020617;
       min-height: 480px;
+      /* Option 1: Allow scrolling when zoomed */
+      max-height: 90vh;
+      /* Option 2: Better scaling with aspect ratio */
+      aspect-ratio: 16 / 10;
     }
 
     iframe {
@@ -356,15 +360,27 @@
       min-height: 480px;
       border: 0;
       background: transparent;
+      /* Option 3: Prevent iframe from being cut off */
+      display: block;
+      /* Option 4: Better scaling */
+      object-fit: contain;
     }
 
     @media (max-width: 720px) {
       .player-frame-wrap {
         min-height: 560px;
+        aspect-ratio: auto;
       }
 
       iframe {
         min-height: 560px;
+      }
+    }
+
+    /* Option 5: Handle high zoom levels */
+    @media (min-resolution: 2dppx) {
+      .player-frame-wrap {
+        overflow: auto;
       }
     }
 

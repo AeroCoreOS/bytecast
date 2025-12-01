@@ -286,14 +286,23 @@
 
     .slide-visual {
       border-radius: 12px;
-      border: 1px dashed rgba(148, 163, 184, 0.4);
-      padding: 10px 12px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 0;
       font-size: 0.8rem;
       color: var(--muted);
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      background: rgba(15, 23, 42, 0.8);
+      gap: 0;
+      background: rgba(15, 23, 42, 0.9);
+      overflow: hidden;
+    }
+
+    .slide-visual video {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px 12px 0 0;
+      object-fit: contain;
     }
 
     .slide-visual-label {
@@ -616,16 +625,10 @@
               </div>
 
               <aside class="slide-visual">
-                <div class="slide-visual-label">Suggested Visual</div>
-                <div class="slide-visual-main">
-                  Subtle animated “AeroVista Universe” map:
-                  seven orbiting division icons around a shared core.
-                </div>
-                <div class="slide-visual-tags">
-                  <span class="slide-visual-tag">Glow orbits</span>
-                  <span class="slide-visual-tag">Soft pulsing center</span>
-                  <span class="slide-visual-tag">Division labels</span>
-                </div>
+                <video autoplay loop muted playsinline>
+                  <source src="./assets/dna.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
               </aside>
             </div>
           </article>
