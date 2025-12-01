@@ -26,7 +26,7 @@
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      font-family: Orbitron, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
         sans-serif;
       background: radial-gradient(circle at top, #020617 0, #020617 40%, #000 100%);
       color: var(--text);
@@ -506,8 +506,29 @@
     </section>
 
     <div class="content-grid">
-      <!-- EP01 Card - First Watch Recommendation -->
-      <a href="bytecast-ep01.html" class="episode-card recommended">
+      <!-- Season 1 Overview Card - Recommended -->
+      <a href="bytecast-season1.html" class="season-card">
+        <div class="season-card-header">
+          <div class="season-card-title-group">
+            <div class="season-label">Season 1</div>
+            <h3 class="season-card-title">Complete Season View</h3>
+            <div class="season-card-subtitle">
+              Interactive episode selector with embedded player. Navigate all available foundational episodes from one interface.
+            </div>
+          </div>
+          <div class="season-badge">Recommended</div>
+        </div>
+        <div class="season-card-body">
+          Start here for the full Season 1 experience. This view lets you switch between episodes seamlessly while maintaining context. Perfect for deep-dive sessions or when you want to reference multiple episodes side-by-side.
+        </div>
+        <div class="season-card-footer">
+          <strong>3 Episodes Available</strong> · <span>EP01–EP03</span>
+          <span class="arrow-icon">→</span>
+        </div>
+      </a>
+
+      <!-- EP01 Card -->
+      <a href="bytecast-ep01.html" class="episode-card">
         <div class="episode-card-header">
           <div class="episode-card-title-group">
             <div class="episode-number">EP01</div>
@@ -516,7 +537,7 @@
               "This isn't a single-agency story. It's a platform."
             </div>
           </div>
-          <div class="recommended-badge">Start Here</div>
+          <div class="episode-pill">Orientation</div>
         </div>
         <div class="episode-card-body">
           Introduction to AeroVista LLC as a unified ecosystem. Learn about the seven divisions, core philosophy, and why this structure creates long-term value for shareholders and clients.
@@ -530,26 +551,6 @@
           <div class="episode-duration">~6–8 min</div>
         </div>
         <span class="arrow-icon" style="position: absolute; bottom: 20px; right: 20px; font-size: 1.2rem;">→</span>
-      </a>
-
-      <!-- Season 1 Overview Card -->
-      <a href="bytecast-season1.html" class="season-card">
-        <div class="season-card-header">
-          <div class="season-card-title-group">
-            <div class="season-label">Season 1</div>
-            <h3 class="season-card-title">Complete Season View</h3>
-            <div class="season-card-subtitle">
-              Interactive episode selector with embedded player. Navigate all three foundational episodes from one interface.
-            </div>
-          </div>
-        </div>
-        <div class="season-card-body">
-          Start here for the full Season 1 experience. This view lets you switch between episodes seamlessly while maintaining context. Perfect for deep-dive sessions or when you want to reference multiple episodes side-by-side.
-        </div>
-        <div class="season-card-footer">
-          <strong>3 Episodes</strong> · <span>EP01–EP03</span>
-          <span class="arrow-icon">→</span>
-        </div>
       </a>
 
       <!-- EP02 Card -->
